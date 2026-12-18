@@ -83,6 +83,11 @@ st.sidebar.info(
 if menu == "Beranda":
 
     st.title("🏠 Prediksi Harga Rumah")
+    st.markdown("""
+**Dibuat oleh:** Maulana Ilham Ramadhan
+
+**Proyek Machine Learning — Prediksi Harga Rumah**
+""")
     st.write(
         "Aplikasi prediksi harga rumah menggunakan "
         "algoritma K-Nearest Neighbors Regression."
