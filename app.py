@@ -66,7 +66,8 @@ menu = st.sidebar.radio(
         "Dataset",
         "Exploratory Data Analysis",
         "Evaluasi Model",
-        "Prediksi Harga"
+        "Prediksi Harga",
+        "Kesimpulan dan Saran"
     ]
 )
 
@@ -385,3 +386,157 @@ elif menu == "Prediksi Harga":
         st.caption(
             "Harga dalam USD berdasarkan dataset Ames Housing."
         )
+
+
+# =========================
+# KESIMPULAN DAN SARAN
+# =========================
+
+elif menu == "Kesimpulan dan Saran":
+
+    st.title("📝 Kesimpulan dan Saran")
+
+    st.write(
+        "Ringkasan hasil pengembangan aplikasi "
+        "prediksi harga rumah menggunakan algoritma "
+        "K-Nearest Neighbors Regression."
+    )
+
+    st.divider()
+
+    # KESIMPULAN
+    st.header("1. Kesimpulan")
+
+    st.markdown("""
+    Berdasarkan hasil pengembangan dan pengujian,
+    dapat disimpulkan bahwa:
+
+    - Dataset Ames Housing terdiri dari 2.930 data
+      rumah dan 82 kolom.
+    - Model yang digunakan adalah K-Nearest Neighbors
+      Regression (KNN).
+    - Proses preprocessing menghasilkan 44 fitur
+      setelah encoding.
+    - Parameter terbaik adalah 9 tetangga terdekat
+      dengan pembobotan berdasarkan jarak.
+    - Model memperoleh nilai R² sebesar 87,84%.
+    - Aplikasi berhasil melakukan prediksi harga rumah
+      berdasarkan karakteristik rumah yang dimasukkan.
+    """)
+
+    st.divider()
+
+    # PERBANDINGAN
+    st.header("2. Perbandingan Ringkas")
+
+    st.write(
+        "Berikut perbandingan hasil Cross Validation "
+        "dan pengujian menggunakan data Testing."
+    )
+
+    comparison = pd.DataFrame({
+        "Pengujian": [
+            "Cross Validation",
+            "Data Testing"
+        ],
+        "RMSE": [
+            27609.31,
+            31218.90
+        ],
+        "Keterangan": [
+            "Evaluasi selama pencarian parameter",
+            "Evaluasi pada data yang tidak digunakan training"
+        ]
+    })
+
+    st.dataframe(
+        comparison,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("MAE", "$17,801.08")
+    col2.metric("RMSE Testing", "$31,218.90")
+    col3.metric("R² Score", "87.84%")
+
+    st.info(
+        "RMSE Cross Validation lebih rendah daripada "
+        "RMSE Testing. Hal ini menunjukkan bahwa "
+        "kesalahan prediksi pada data pengujian sedikit "
+        "lebih besar dibandingkan rata-rata validasi silang."
+    )
+
+    st.divider()
+
+    # SARAN BISNIS
+    st.header("3. Saran Bisnis")
+
+    st.markdown("""
+    Aplikasi prediksi harga rumah ini berpotensi
+    dimanfaatkan dalam bidang properti, antara lain:
+
+    **a. Untuk Penjual Rumah**
+
+    Membantu penjual memperoleh gambaran awal mengenai
+    estimasi harga rumah berdasarkan spesifikasi properti.
+
+    **b. Untuk Pembeli Rumah**
+
+    Memberikan referensi harga sebagai bahan
+    pertimbangan sebelum membeli rumah.
+
+    **c. Untuk Agen Properti**
+
+    Membantu proses analisis awal dalam memberikan
+    estimasi harga kepada calon pelanggan.
+
+    **d. Pengembangan Layanan Digital**
+
+    Aplikasi dapat dikembangkan menjadi layanan
+    estimasi harga properti berbasis web yang dapat
+    diakses oleh masyarakat.
+    """)
+
+    st.divider()
+
+    # KETERBATASAN
+    st.header("4. Keterbatasan Model")
+
+    st.markdown("""
+    Meskipun model memperoleh nilai R² sebesar 87,84%,
+    masih terdapat beberapa keterbatasan:
+
+    1. Dataset yang digunakan adalah Ames Housing,
+       sehingga karakteristik rumah dan lokasi berasal
+       dari wilayah Ames, Iowa, Amerika Serikat.
+
+    2. Harga prediksi menggunakan satuan USD,
+       bukan Rupiah.
+
+    3. Model hanya menggunakan 14 fitur terpilih
+       dari keseluruhan kolom dataset.
+
+    4. Harga properti dapat berubah karena kondisi
+       pasar, inflasi, lokasi, dan faktor ekonomi lainnya.
+
+    5. Hasil prediksi merupakan estimasi model,
+       bukan harga jual pasti atau penilaian resmi properti.
+
+    6. Performa model pada wilayah atau pasar properti
+       lain belum tentu sama.
+    """)
+
+    st.warning(
+        "Hasil prediksi sebaiknya digunakan sebagai "
+        "referensi awal dan tetap mempertimbangkan "
+        "kondisi pasar properti sebenarnya."
+    )
+
+    st.divider()
+
+    st.caption(
+        "Proyek Prediksi Harga Rumah | "
+        "Machine Learning dengan K-Nearest Neighbors Regression"
+    )
