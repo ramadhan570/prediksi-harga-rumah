@@ -87,6 +87,10 @@ if menu == "Beranda":
     st.markdown("""
 **Dibuat oleh:** Maulana Ilham Ramadhan
 
+**Nim:** 241011402006
+
+**Dosen Pengampu:** Farizi Ilham
+
 **Proyek Machine Learning — Prediksi Harga Rumah**
 """)
     st.write(
